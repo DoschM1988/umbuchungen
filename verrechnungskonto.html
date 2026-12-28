@@ -230,7 +230,7 @@
   </div>
 
   <p class="foot"><span id="syncDot" class="sync">–</span><span class="sep">·</span>
-    Daten in der verknüpften OneDrive-Datei. <a onclick="exportJSON()">Sicherung (JSON)</a> <span title="Synchronisierung beim Start, Schreibkonflikte werden erkannt">· Version 2.1 · 10.11.2026</span>
+    Daten im verbundenen OneDrive-Ordner, Abgleich alle 10 Sekunden. <a onclick="exportJSON()">Sicherung (JSON)</a> <span>· Version 3.0 · 28.12.2026</span>
   </p>
 </div>
 
@@ -277,8 +277,6 @@
 </div>
 
 <script>
-const SEED = [{"id": "seed0", "datum": "2024-01-06", "lieferant": "Wilhelm Fricke SE", "rgnr": "3140500335", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 87.1, "eigen": 0, "abger": "2024-01-26"}, {"id": "seed1", "datum": "2024-01-06", "lieferant": "Wilhelm Fricke SE", "rgnr": "3140500330", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 57.51, "eigen": 0, "abger": "2024-01-26"}, {"id": "seed2", "datum": "2024-01-10", "lieferant": "Fliegl Agro Center", "rgnr": "2024701008", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 325.02, "eigen": 110, "abger": "2024-09-10"}, {"id": "seed3", "datum": "2024-01-13", "lieferant": "Wilhelm Fricke SE", "rgnr": "31400550622", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 863.83, "eigen": 0, "abger": "2024-01-26"}, {"id": "seed4", "datum": "2024-01-20", "lieferant": "Wilhelm Fricke SE", "rgnr": "3140613572", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 56.62, "eigen": 0, "abger": "2024-02-21"}, {"id": "seed5", "datum": "2024-02-10", "lieferant": "Wilhelm Fricke SE", "rgnr": "3140845113", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 68.62, "eigen": 0, "abger": "2024-02-21"}, {"id": "seed6", "datum": "2024-02-24", "lieferant": "Wilhelm Fricke SE", "rgnr": "3140996229", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 18.62, "eigen": 0, "abger": "2024-09-10"}, {"id": "seed7", "datum": "2024-03-30", "lieferant": "Wilhelm Fricke SE", "rgnr": "3141407501", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 1402.91, "eigen": 0, "abger": "2024-09-10"}, {"id": "seed8", "datum": "2024-04-03", "lieferant": "Kerbl", "rgnr": "VR-2513562", "beteiligter": "Landwirtschaft", "richtung": "von_mkd", "netto": -594.2, "eigen": 0, "abger": "2024-09-10"}, {"id": "seed9", "datum": "2024-04-06", "lieferant": "Wilhelm Fricke SE", "rgnr": "3141480917", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 239.33, "eigen": 0, "abger": "2024-09-10"}, {"id": "seed10", "datum": "2024-04-13", "lieferant": "Wilhelm Fricke SE", "rgnr": "3141557094", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 332.11, "eigen": 176.73, "abger": "2024-09-10"}, {"id": "seed11", "datum": "2024-04-19", "lieferant": "Wilhelm Fricke SE", "rgnr": "3141632587", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": -146.3, "eigen": 0, "abger": "2024-09-10"}, {"id": "seed12", "datum": "2024-04-20", "lieferant": "Wilhelm Fricke SE", "rgnr": "3141647347", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 111.37, "eigen": 0, "abger": "2024-09-10"}, {"id": "seed13", "datum": "2024-04-27", "lieferant": "Wilhelm Fricke SE", "rgnr": "3141735729", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": -55.43, "eigen": 0, "abger": "2024-09-25"}, {"id": "seed14", "datum": "2024-04-27", "lieferant": "Wilhelm Fricke SE", "rgnr": "3141735745", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 103.26, "eigen": 0, "abger": "2024-09-25"}, {"id": "seed15", "datum": "2024-05-11", "lieferant": "Schaffelhuber", "rgnr": "4981608", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 766.71, "eigen": 0, "abger": "2024-09-10"}, {"id": "seed16", "datum": "2024-05-11", "lieferant": "Wilhelm Fricke SE", "rgnr": "3141897477", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 129.11, "eigen": 0, "abger": "2024-09-25"}, {"id": "seed17", "datum": "2024-05-11", "lieferant": "Wilhelm Fricke SE", "rgnr": "3141897473", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 458.42, "eigen": 0, "abger": "2024-09-25"}, {"id": "seed18", "datum": "2024-05-16", "lieferant": "Schaffelhuber", "rgnr": "4982475", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 4.81, "eigen": 0, "abger": "2024-11-21"}, {"id": "seed19", "datum": "2024-05-30", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142121037", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": -136.31, "eigen": 0, "abger": "2024-09-29"}, {"id": "seed20", "datum": "2024-05-30", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142121037", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 350.49, "eigen": 0, "abger": "2024-09-25"}, {"id": "seed21", "datum": "2024-05-31", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142135738", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 363.23, "eigen": 0, "abger": "2024-09-25"}, {"id": "seed22", "datum": "2024-06-03", "lieferant": "Schaffelhuber", "rgnr": "4986428", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 144.25, "eigen": 0, "abger": "2024-09-10"}, {"id": "seed23", "datum": "2024-06-05", "lieferant": "TMK Kugellager", "rgnr": "64070", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 90, "eigen": 0, "abger": "2024-09-25"}, {"id": "seed24", "datum": "2024-06-08", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142229475", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 385.44, "eigen": 0, "abger": "2024-09-25"}, {"id": "seed25", "datum": "2024-06-08", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142229477", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 206.43, "eigen": 0, "abger": "2024-09-25"}, {"id": "seed26", "datum": "2024-06-08", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142827858", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": -119.69, "eigen": 0, "abger": "2024-09-25"}, {"id": "seed27", "datum": "2024-06-08", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142058512", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 316.17, "eigen": 288.56, "abger": "2024-11-21"}, {"id": "seed28", "datum": "2024-06-15", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142318287", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 184.18, "eigen": 0, "abger": "2024-11-21"}, {"id": "seed29", "datum": "2024-06-22", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142405533", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": -7.82, "eigen": 0, "abger": "2024-11-21"}, {"id": "seed30", "datum": "2024-07-06", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142585980", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 510.74, "eigen": 510.74, "abger": "2024-11-21"}, {"id": "seed31", "datum": "2024-07-08", "lieferant": "Schaffelhuber", "rgnr": "4993222", "beteiligter": "Ludwig", "richtung": "an_mkd", "netto": 120.05, "eigen": 0, "abger": "2024-11-21"}, {"id": "seed32", "datum": "2024-07-24", "lieferant": "Schaffelhuber", "rgnr": "4939616", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 63.7, "eigen": 0, "abger": "2024-11-21"}, {"id": "seed33", "datum": "2024-07-27", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142827876", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 166.34, "eigen": 0, "abger": "2024-11-21"}, {"id": "seed34", "datum": "2024-08-10", "lieferant": "Wilhelm Fricke SE", "rgnr": "3142990576", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 258.15, "eigen": 0, "abger": "2024-11-21"}, {"id": "seed35", "datum": "2024-09-23", "lieferant": "Kerbl", "rgnr": "2650446", "beteiligter": "Landwirtschaft", "richtung": "von_mkd", "netto": 336.24, "eigen": 63.75, "abger": "2025-01-21"}, {"id": "seed36", "datum": "2024-09-28", "lieferant": "Wilhelm Fricke SE", "rgnr": "3143504649", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 243.11, "eigen": 0, "abger": "2025-01-21"}, {"id": "seed37", "datum": "2024-10-19", "lieferant": "Wilhelm Fricke SE", "rgnr": "3143718899", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 1140.5, "eigen": 1064.25, "abger": "2025-01-21"}, {"id": "seed38", "datum": "2024-10-24", "lieferant": "Würth", "rgnr": "6070906637", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 65.54, "eigen": 0, "abger": "2025-01-21"}, {"id": "seed39", "datum": "2024-10-29", "lieferant": "Würth", "rgnr": "6066234511", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 54.46, "eigen": 0, "abger": "2025-01-21"}, {"id": "seed40", "datum": "2024-10-31", "lieferant": "Wilhelm Fricke SE", "rgnr": "3143850285", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 318.37, "eigen": 0, "abger": "2025-01-21"}, {"id": "seed41", "datum": "2024-11-05", "lieferant": "Kerbl", "rgnr": "VR2683637", "beteiligter": "Landwirtschaft", "richtung": "von_mkd", "netto": 439.1, "eigen": 111.5, "abger": "2025-01-21"}, {"id": "seed42", "datum": "2024-11-05", "lieferant": "Schaffelhuber", "rgnr": "5012355", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 8.75, "eigen": 0, "abger": "2025-01-21"}, {"id": "seed43", "datum": "2024-11-09", "lieferant": "Wilhelm Fricke SE", "rgnr": "3143922624", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 112.48, "eigen": 0, "abger": "2025-01-21"}, {"id": "seed44", "datum": "2024-11-15", "lieferant": "Schaffelhuber", "rgnr": "5013788", "beteiligter": "Ludwig", "richtung": "an_mkd", "netto": 8.53, "eigen": 0, "abger": "2025-01-21"}, {"id": "seed45", "datum": "2024-11-16", "lieferant": "Wilhelm Fricke SE", "rgnr": "3143992877", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 186.69, "eigen": 0, "abger": "2025-01-21"}, {"id": "seed46", "datum": "2024-11-19", "lieferant": "Würth", "rgnr": "6071493084", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 75.73, "eigen": 0, "abger": "2025-01-21"}, {"id": "seed47", "datum": "2024-12-11", "lieferant": "Englbrecht Gas", "rgnr": "241706", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 118, "eigen": 36, "abger": "2025-01-21"}, {"id": "seed48", "datum": "2025-01-20", "lieferant": "Kerbl", "rgnr": "VR-2739951", "beteiligter": "Landwirtschaft", "richtung": "von_mkd", "netto": 78.9, "eigen": 37.82, "abger": null}, {"id": "seed49", "datum": "2025-02-01", "lieferant": "Wilhelm Fricke SE", "rgnr": "3144703501", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 128.56, "eigen": 0, "abger": "2026-06-16"}, {"id": "seed50", "datum": "2025-02-06", "lieferant": "Schaffelhuber", "rgnr": "5022691", "beteiligter": "Ludwig", "richtung": "an_mkd", "netto": 102.55, "eigen": 0, "abger": "2026-03-16"}, {"id": "seed51", "datum": "2025-02-15", "lieferant": "Wilhelm Fricke SE", "rgnr": "3144861153", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 297.91, "eigen": 0, "abger": "2026-03-16"}, {"id": "seed52", "datum": "2025-03-29", "lieferant": "Wilhelm Fricke SE", "rgnr": "3145371985", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 124.77, "eigen": 0, "abger": "2026-03-16"}, {"id": "seed53", "datum": "2025-04-05", "lieferant": "Wilhelm Fricke SE", "rgnr": "3145483311", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 72.22, "eigen": 0, "abger": "2026-03-16"}, {"id": "seed54", "datum": "2025-04-12", "lieferant": "Wilhelm Fricke SE", "rgnr": "3145562268", "beteiligter": "Landwirtschaft", "richtung": "von_mkd", "netto": 237.06, "eigen": 0, "abger": null}, {"id": "seed55", "datum": "2025-04-24", "lieferant": "Wilhelm Fricke SE", "rgnr": "3146064006", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 94.29, "eigen": 0, "abger": null}, {"id": "seed56", "datum": "2025-04-30", "lieferant": "Wilhelm Fricke SE", "rgnr": "3145785435", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 199.6, "eigen": 100, "abger": "2026-06-16"}, {"id": "seed57", "datum": "2025-05-10", "lieferant": "Wilhelm Fricke SE", "rgnr": "3145881506", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 48.96, "eigen": 0, "abger": "2026-06-16"}, {"id": "seed58", "datum": "2025-05-26", "lieferant": "Kerbl", "rgnr": "VR2851913", "beteiligter": "Landwirtschaft", "richtung": "von_mkd", "netto": 711.5, "eigen": 258.82, "abger": null}, {"id": "seed59", "datum": "2025-06-07", "lieferant": "Wilhelm Fricke SE", "rgnr": "3146233759", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 264.86, "eigen": 0, "abger": "2026-06-16"}, {"id": "seed60", "datum": "2025-06-13", "lieferant": "Wilhelm Fricke SE", "rgnr": "3146151270", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 103.89, "eigen": 90.39, "abger": null}, {"id": "seed61", "datum": "2025-06-28", "lieferant": "Wilhelm Fricke SE", "rgnr": "3146495971", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 160.83, "eigen": 136.41, "abger": null}, {"id": "seed62", "datum": "2025-07-05", "lieferant": "Wilhelm Fricke SE", "rgnr": "3146533237", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 4.6, "eigen": 0, "abger": null}, {"id": "seed63", "datum": "2025-07-19", "lieferant": "Wilhelm Fricke SE", "rgnr": "3146756624", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 113.62, "eigen": 0, "abger": null}, {"id": "seed64", "datum": "2025-10-29", "lieferant": "Schaffelhuber", "rgnr": "5063817", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 707.25, "eigen": 0, "abger": null}, {"id": "seed65", "datum": "2025-11-06", "lieferant": "Würth", "rgnr": "6080617057", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 33.65, "eigen": 0, "abger": null}, {"id": "seed66", "datum": "2025-11-08", "lieferant": "Wilhelm Fricke SE", "rgnr": "3148038785", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 132.94, "eigen": 0, "abger": null}, {"datum": "2026-01-10", "rgnr": "3148605815", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 285.62, "eigen": 0, "abger": null, "id": "r17864397271414843"}, {"datum": "2026-02-21", "rgnr": "3149082734", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 82.8, "eigen": 0, "abger": null, "id": "r17864396680073k2o"}, {"datum": "2026-03-14", "rgnr": "3149347583", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 14.41, "eigen": 0, "abger": null, "id": "r1786439580931uv47"}, {"datum": "2026-03-21", "rgnr": "3149435638", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 282.03, "eigen": 232.5, "abger": null, "id": "r1786439632051hqkq"}, {"datum": "2026-03-28", "rgnr": "3149522523", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 156.45, "eigen": 0, "abger": null, "id": "r1786439549463o8kc"}, {"datum": "2026-04-18", "rgnr": "3149770565", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 264.8, "eigen": 0, "abger": null, "id": "r17864394958404u6g"}, {"datum": "2026-06-13", "rgnr": "3150467309", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 44.97, "eigen": 17.08, "abger": null, "id": "r1786439373729bidm"}, {"datum": "2026-06-20", "rgnr": "3150560429", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 109.15, "eigen": 0, "abger": null, "id": "r17864394103486zem"}, {"datum": "2026-06-29", "rgnr": "VR3152649", "lieferant": "Kerbl", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 221.02, "eigen": 77.2, "abger": null, "id": "r17864393242327tvk"}, {"datum": "2026-07-02", "rgnr": "5098013", "lieferant": "Schaffelhuber", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 281.86, "eigen": 0, "abger": null, "id": "r1786439443828uz3d"}, {"datum": "2026-07-04", "rgnr": "3150756368", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 796.64, "eigen": 0, "abger": null, "id": "r1786441419965ktrh"}, {"datum": "2026-07-11", "rgnr": "3150817426", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 958.18, "eigen": 0, "abger": null, "id": "r1786441372910ziqk"}, {"datum": "2026-07-13", "rgnr": "VR-3162715", "lieferant": "Kerbl", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 482.25, "eigen": 386.96, "abger": null, "id": "r17864391932927xaz"}, {"datum": "2026-07-31", "rgnr": "VR-3179086", "lieferant": "Kerbl", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 756, "eigen": 0, "abger": null, "id": "r1786439031049c6bo"}, {"datum": "2026-07-31", "rgnr": "3151025130", "lieferant": "Wilhelm Fricke SE", "beteiligter": "Landwirtschaft", "richtung": "an_mkd", "netto": 237.37, "eigen": 137.06, "abger": null, "id": "r17864391017029ge6"}];
-const KEY = 'verrechnung:records';
 const PARTNER = ['Landwirtschaft','Ludwig'];
 let records = [], dir = 'an_mkd', pendingId = null;
 const F = { status:'offen', wer:'alle', jahr:'alle', lief:'alle', richt:'alle' };
@@ -292,120 +290,153 @@ const isOffen = r => !r.abger;
 const parseDE = d => d ? new Date(d+'T00:00:00') : null;
 const fmtDay = d => { const x=parseDE(d); return x ? String(x.getDate()).padStart(2,'0') : ''; };
 const fmtMon = d => { const x=parseDE(d); return x ? x.toLocaleDateString('de-DE',{month:'short'}).replace('.','')+' '+String(x.getFullYear()).slice(2) : ''; };
-// ===== OneDrive-Datendatei: beim Start neu lesen, bei Änderung sicher speichern =====
-let fileHandle=null, fileState='unlinked';
-const CACHE='verrechnung:cache'; // Nur als lokale Notfall-Anzeige, niemals still zurückschreiben.
-const IDB_DB='verrechnung-db', IDB_STORE='handles', IDB_KEY='datafile';
-let loadedSignature=null;
+// ===== Speicherung 3.0: Ordner statt einzelner Datei =====
+// Jeder PC schreibt nur in seine eigene Datei (verrechnungskonto-stand-<kennung>.json).
+// Dadurch kann OneDrive keine Konfliktkopien mehr erzeugen. Gelesen werden immer alle
+// Dateien; je Buchung gilt die neueste Änderung. verrechnungskonto-daten.json ist der
+// Ausgangsbestand und wird nicht mehr beschrieben.
+let dirHandle=null, fileState='unlinked';
+const CACHE='verrechnung:cache'; // Nur Anzeige ohne Verbindung, wird nie zurückgeschrieben.
+const IDB_DB='verrechnung-db', IDB_STORE='handles', IDB_KEY='datadir', IDB_DEVICE='geraet';
+const BASIS='verrechnungskonto-daten.json';
+const STAND=/^verrechnungskonto-stand-.*\.json$/i;
+let geraet=null;           // Kennung dieses Browsers
+let bekannt=new Map();     // id -> Buchung wie zuletzt gelesen (inkl. gelöschter)
+let ordnerStand=null;      // Fingerabdruck der gelesenen Dateien
 let saving=false;
 
 function idbOpen(){ return new Promise((res,rej)=>{ const r=indexedDB.open(IDB_DB,1); r.onupgradeneeded=()=>r.result.createObjectStore(IDB_STORE); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 async function idbSet(k,v){ const db=await idbOpen(); return new Promise((res,rej)=>{ const t=db.transaction(IDB_STORE,'readwrite'); t.objectStore(IDB_STORE).put(v,k); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
 async function idbGet(k){ const db=await idbOpen(); return new Promise((res,rej)=>{ const t=db.transaction(IDB_STORE,'readonly'); const q=t.objectStore(IDB_STORE).get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
-async function havePermission(mode){ try{ return !!fileHandle && (await fileHandle.queryPermission({mode}))==='granted'; }catch(e){ return false; } }
-async function askPermission(mode){ try{ if(await havePermission(mode))return true; return !!fileHandle && (await fileHandle.requestPermission({mode}))==='granted'; }catch(e){ return false; } }
+async function havePermission(){ try{ return !!dirHandle && (await dirHandle.queryPermission({mode:'readwrite'}))==='granted'; }catch(e){ return false; } }
+async function askPermission(){ try{ if(await havePermission())return true; return !!dirHandle && (await dirHandle.requestPermission({mode:'readwrite'}))==='granted'; }catch(e){ return false; } }
 
-async function readFileSnapshot(){
-  if(!fileHandle) throw new Error('Keine Datei verknüpft.');
-  const f=await fileHandle.getFile();
-  const raw=await f.text();
-  if(!raw.trim()) throw new Error('Die JSON-Datei ist leer.');
-  let data;
-  try{ data=JSON.parse(raw); }catch(e){ throw new Error('Ungültige JSON-Datei: '+e.message); }
-  if(!Array.isArray(data)) throw new Error('Die JSON-Datei muss eine Liste von Buchungen enthalten.');
-  // Exakter Inhalt, nicht nur Zeitstempel: erkennt Änderungen auch bei gleicher Dateigröße.
-  return {data,signature:raw};
+async function dateienImOrdner(){
+  const files=[];
+  for await(const [name,h] of dirHandle.entries()){
+    if(h.kind==='file' && (name===BASIS || STAND.test(name))) files.push({name,file:await h.getFile()});
+  }
+  files.sort((a,b)=>a.name===BASIS?-1:b.name===BASIS?1:a.name.localeCompare(b.name));
+  return files;
+}
+const abdruck=files=>files.map(f=>f.name+'|'+f.file.size+'|'+f.file.lastModified).join('\n');
+const stempel=r=>+r.geaendert||0;
+async function leseAlle(files){
+  if(!files.length) throw new Error('In diesem Ordner liegt keine '+BASIS+'. Bitte den Ordner „Verrechnungskonto“ auswählen.');
+  const m=new Map();
+  for(const {name,file} of files){
+    let d; try{ d=JSON.parse(await file.text()); }catch(e){ throw new Error('Datei nicht lesbar: '+name); }
+    if(!Array.isArray(d)) throw new Error('Datei nicht lesbar: '+name);
+    for(const r of d){ const x=m.get(r.id); if(!x || stempel(r)>stempel(x)) m.set(r.id,r); }
+  }
+  return m;
+}
+const kopie=r=>JSON.parse(JSON.stringify(r));
+function uebernehmen(m,files){
+  bekannt=m; ordnerStand=abdruck(files);
+  records=[...m.values()].filter(r=>!r.geloescht).map(kopie);
+  fileState='linked'; backupCache();
 }
 function setSync(state, detail=''){
   const el=document.getElementById('syncDot'); if(!el)return;
-  const labels={ok:'✓ OneDrive-Datei gespeichert',loaded:'✓ OneDrive-Datei geladen',busy:'Speichert …',err:'⚠ Nicht gespeichert',offline:'⚠ Nur lokale Anzeige'};
+  const zeit=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  const labels={ok:'✓ Gespeichert '+zeit,loaded:'✓ Aktueller Stand von '+zeit,busy:'Speichert …',err:'⚠ Nicht gespeichert',lesen:'⚠ Neuer Stand noch nicht lesbar',offline:'⚠ Nicht verbunden'};
   el.textContent=labels[state]||state;
   el.className='sync '+(['ok','loaded'].includes(state)?'ok':'err');
   el.title=detail;
 }
 function backupCache(){ try{localStorage.setItem(CACHE,JSON.stringify(records));}catch(e){} }
 function showLocalCache(){
-  try{const saved=localStorage.getItem(CACHE);if(saved){const d=JSON.parse(saved);if(Array.isArray(d)){records=d;return;}}}catch(e){}
-  records=JSON.parse(JSON.stringify(SEED));
+  try{const d=JSON.parse(localStorage.getItem(CACHE)||'[]');if(Array.isArray(d))records=d;}catch(e){}
 }
-async function refreshFromFile(){
-  if(!fileHandle || !(await havePermission('readwrite')))return false;
-  const snap=await readFileSnapshot();
-  records=snap.data;
-  loadedSignature=snap.signature;
-  fileState='linked'; backupCache(); render(); updateLinkUI(); setSync('loaded');
-  return true;
+// Liest nur neu ein, wenn sich im Ordner etwas geändert hat.
+let liest=false;
+async function refresh(erzwingen){
+  if(liest||saving||!(await havePermission()))return false;
+  liest=true;
+  try{
+    const files=await dateienImOrdner();
+    if(!erzwingen && fileState==='linked' && abdruck(files)===ordnerStand){ setSync('loaded'); return true; }
+    const m=await leseAlle(files);
+    if(saving)return false;            // Während des Lesens wurde gespeichert: Ergebnis verwerfen.
+    uebernehmen(m,files); render(); updateLinkUI(); setSync('loaded');
+    return true;
+  }finally{liest=false;}
+}
+async function autoRefresh(){
+  if(document.hidden||fileState!=='linked')return;
+  try{ await refresh(false); }catch(e){ setSync('lesen',e.message); }
 }
 async function load(){
-  try{const h=await idbGet(IDB_KEY);if(h)fileHandle=h;}catch(e){}
-  if(fileHandle && await havePermission('readwrite')){
-    try{await refreshFromFile();return;}catch(e){console.error('OneDrive-Datei nicht lesbar:',e);}
-  }
-  fileState=fileHandle?'needsPermission':'unlinked';
-  loadedSignature=null;
+  try{ geraet=await idbGet(IDB_DEVICE); if(!geraet){ geraet=Math.random().toString(36).slice(2,8); await idbSet(IDB_DEVICE,geraet); } }
+  catch(e){ geraet=geraet||Math.random().toString(36).slice(2,8); }
+  try{ dirHandle=await idbGet(IDB_KEY)||null; }catch(e){}
+  try{ if(await refresh(true))return; }catch(e){ console.error('Ordner nicht lesbar:',e); }
+  fileState=dirHandle?'needsPermission':'unlinked';
   showLocalCache();
-  setSync('offline','Die angezeigten Daten sind nur eine lokale Kopie.');
+}
+async function schreibeEigene(m){
+  const json=JSON.stringify([...m.values()],null,2);
+  for(let v=1;;v++){
+    try{
+      const h=await dirHandle.getFileHandle('verrechnungskonto-stand-'+geraet+'.json',{create:true});
+      const w=await h.createWritable();
+      try{ await w.write(json); await w.close(); }catch(e){ try{await w.abort();}catch(_){} throw e; }
+      return;
+    }catch(e){ if(v>=4)throw e; await new Promise(r=>setTimeout(r,400*v)); } // OneDrive hält die Datei kurz fest
+  }
 }
 async function save(){
   if(saving){alert('Ein Speichervorgang läuft bereits.');return false;}
-  if(fileState!=='linked'||!fileHandle){
-    setSync('err','Keine schreibbare OneDrive-Datei verknüpft.');
-    alert('Nicht gespeichert! Bitte zuerst die OneDrive-Datei verknüpfen bzw. den Zugriff erlauben.');
-    return false;
-  }
+  if(fileState!=='linked'||!dirHandle){alert('Nicht gespeichert! Bitte zuerst den Ordner verbinden.');return false;}
   saving=true;setSync('busy');
   try{
-    if(!(await havePermission('readwrite')))throw new Error('Schreibberechtigung fehlt.');
-    // Vor jedem Speichern auf zwischenzeitliche Änderungen prüfen.
-    const current=await readFileSnapshot();
-    if(current.signature!==loadedSignature){
-      throw new Error('Die JSON-Datei wurde seit dem Laden verändert (z. B. am zweiten Rechner). Bitte Seite neu laden, um Überschreiben zu vermeiden.');
-    }
-    const json=JSON.stringify(records,null,2);
-    const w=await fileHandle.createWritable();
-    try{await w.write(json);await w.close();}catch(e){try{await w.abort();}catch(_){}throw e;}
-    // OneDrive braucht ggf. zusätzliche Zeit für die Cloud-Übertragung.
-    loadedSignature=json;
-    backupCache();setSync('ok');
+    // Was hat sich hier gegenüber dem zuletzt gelesenen Stand geändert?
+    const jetzt=Date.now(), neu=[], da=new Set();
+    for(const r of records){ da.add(r.id); const x=bekannt.get(r.id); if(!x||JSON.stringify(x)!==JSON.stringify(r)) neu.push(kopie(r)); }
+    for(const x of bekannt.values()) if(!x.geloescht && !da.has(x.id)) neu.push({id:x.id,geloescht:true});
+    if(!(await askPermission()))throw new Error('Der Zugriff auf den Ordner fehlt.');
+    // Frisch lesen, damit Änderungen vom anderen PC erhalten bleiben.
+    const m=await leseAlle(await dateienImOrdner());
+    for(const r of neu){ const x=m.get(r.id); r.geaendert=Math.max(jetzt,x?stempel(x)+1:0); m.set(r.id,r); }
+    await schreibeEigene(m);
+    uebernehmen(m,await dateienImOrdner());
+    setSync('ok');
     return true;
   }catch(e){
     console.error('Speichern fehlgeschlagen:',e);
     setSync('err',e.message);
-    alert('ACHTUNG: Änderung NICHT gespeichert!\n\n'+e.message+'\n\nBitte vor weiteren Änderungen die Datei/OneDrive-Synchronisierung prüfen.');
+    alert('Die Änderung wurde NICHT gespeichert.\n\n'+e.message);
     return false;
   }finally{saving=false;}
 }
-async function linkFile(){
-  if(!window.showOpenFilePicker){alert('Bitte Chrome oder Edge verwenden.');return;}
+async function linkFolder(){
+  if(!window.showDirectoryPicker){alert('Bitte Chrome oder Edge am PC verwenden.');return;}
+  const vorher=dirHandle;
   try{
-    const [h]=await window.showOpenFilePicker({multiple:false,types:[{description:'Verrechnungskonto-Daten',accept:{'application/json':['.json']}}]});
-    if(!h)return;
-    fileHandle=h;
-    if(!(await askPermission('readwrite'))){fileState='needsPermission';updateLinkUI();return;}
-    const snap=await readFileSnapshot(); // Bestehende Datei niemals ungefragt überschreiben.
-    await idbSet(IDB_KEY,h);
-    records=snap.data;loadedSignature=snap.signature;fileState='linked';
-    backupCache();render();updateLinkUI();setSync('loaded');
-    showToast('OneDrive-Datei verknüpft und vollständig neu geladen.');
-  }catch(e){if(e.name==='AbortError')return;fileState='needsPermission';updateLinkUI();alert('Datei konnte nicht geladen werden: '+e.message);}
+    dirHandle=await window.showDirectoryPicker({id:'verrechnungskonto',mode:'readwrite'});
+    if(!(await askPermission()))throw new Error('Der Zugriff wurde nicht erlaubt.');
+    await refresh(true);
+    await idbSet(IDB_KEY,dirHandle);
+    showToast('Ordner verbunden. Alle Buchungen sind geladen.');
+  }catch(e){ dirHandle=vorher; if(e.name!=='AbortError')alert('Der Ordner konnte nicht verbunden werden.\n\n'+e.message); }
 }
 async function grantPermission(){
-  if(!fileHandle)return;
-  if(!(await askPermission('readwrite'))){alert('Zugriff wurde nicht erteilt.');return;}
-  try{await refreshFromFile();showToast('Aktuelle OneDrive-Daten geladen.');}
-  catch(e){fileState='needsPermission';updateLinkUI();alert('OneDrive-Datei kann nicht gelesen werden: '+e.message);}
+  if(!(await askPermission())){alert('Der Zugriff wurde nicht erlaubt.');return;}
+  try{ await refresh(true); }catch(e){ alert('Der Ordner kann nicht gelesen werden.\n\n'+e.message); }
 }
 function updateLinkUI(){
   const bar=document.getElementById('linkbar');if(!bar)return;
   if(fileState==='linked'){bar.style.display='none';return;}
   bar.style.display='block';
-  if(fileState==='needsPermission'){
-    bar.innerHTML='<b>OneDrive nicht verfügbar:</b> Die angezeigten Buchungen sind nur eine lokale Kopie. Vor dem Bearbeiten zuerst den Zugriff herstellen. <button class="linkbtn" onclick="grantPermission()">Dateizugriff erlauben / neu laden</button> <button class="linkbtn" onclick="linkFile()">Andere JSON-Datei auswählen</button>';
-  }else{
-    bar.innerHTML='<b>Keine Datendatei verbunden:</b> Bitte die richtige <span class="mono">verrechnungskonto-daten.json</span> im synchronisierten OneDrive-Ordner auswählen. <button class="linkbtn" onclick="linkFile()">OneDrive-Datei verknüpfen</button>';
-  }
+  bar.innerHTML=fileState==='needsPermission'
+    ? '<b>Noch nicht verbunden – die Zahlen unten können veraltet sein.</b> Der Browser braucht nach dem Neustart einmal deine Erlaubnis. Wähle „Bei jedem Besuch zulassen“, dann fragt er nicht mehr. <button class="linkbtn" onclick="grantPermission()">Verbinden</button> <button class="linkbtn" onclick="linkFolder()">Anderen Ordner wählen</button>'
+    : '<b>Ordner einmal verbinden:</b> Bitte den OneDrive-Ordner <span class="mono">Verrechnungskonto</span> auswählen (den Ordner, nicht die Datei). Das ist auf jedem PC nur einmal nötig. <button class="linkbtn" onclick="linkFolder()">Ordner auswählen</button>';
   setSync('offline');
 }
+window.addEventListener('focus',autoRefresh);
+document.addEventListener('visibilitychange',autoRefresh);
+setInterval(autoRefresh,10000);
 
 function offenSaldo(p){ return records.filter(r=>r.beteiligter===p && isOffen(r)).reduce((s,r)=>s+signed(r),0); }
 function gesamtOffen(){ return records.filter(isOffen).reduce((s,r)=>s+signed(r),0); }
@@ -546,7 +577,7 @@ function setF(key,val){ F[key]=val; renderFilters(); renderList(); }
 function resetFilters(){ Object.assign(F,FDEF); document.getElementById('search').value=''; setStatus('offen'); renderFilters(); renderList(); }
 
 function abrechnen(id){
-  if(fileState!=='linked'){alert('Bitte zuerst die OneDrive-Datei verbinden.');return;}
+  if(fileState!=='linked'){alert('Bitte zuerst oben den Ordner verbinden.');return;}
   const r=records.find(x=>x.id===id); if(!r||!isOffen(r)) return;
   pendingId=id;
   const v=verrechnet(r), von=r.richtung==='von_mkd';
@@ -603,7 +634,7 @@ function exportCSV(){
 function exportJSON(){ dl(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}), 'verrechnungskonto_sicherung_'+new Date().toISOString().slice(0,10)+'.json'); }
 
 function openForm(rec){
-  if(fileState!=='linked'){alert('Bitte zuerst die OneDrive-Datei verbinden. Es werden keine Änderungen in einer lokalen Kopie zugelassen.');return;}
+  if(fileState!=='linked'){alert('Bitte zuerst oben den Ordner verbinden.');return;}
   document.getElementById('form').reset();
   document.getElementById('fId').value = rec?rec.id:'';
   document.getElementById('formTitle').textContent = rec?'Rechnung bearbeiten':'Rechnung erfassen';
